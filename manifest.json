@@ -1,0 +1,17 @@
+{
+  "name": "Fastener Straight-Pull Calculator",
+  "short_name": "Fastener Calc",
+  "description": "Engineering guidance calculator for estimating conservative straight-pull load capacity of threaded fasteners.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "app-icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

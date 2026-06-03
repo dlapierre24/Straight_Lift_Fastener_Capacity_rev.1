@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fastener Straight-Pull Calculator</title>
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <div class="hero-brand">
+          <img src="app-icon.png" alt="Fastener Straight-Pull Calculator app icon" class="hero-icon" />
+          <div>
+            <p class="eyebrow">Engineering guidance only</p>
+            <h1>Fastener Straight-Pull Calculator</h1>
+          </div>
+        </div>
+        <p class="hero-copy">
+          Estimate a conservative straight vertical pull load from bolt proof strength and tapped-thread stripping strength.
+          This is not a certified lifting-point rating.
+        </p>
+      </div>
+      <div class="status-card" id="statusCard">
+        <span class="status-label">Governing limit</span>
+        <strong id="governingShort">—</strong>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Important:</strong>
+      Assumes pure axial tension, no side load, no bending, no shock loading, and known material condition.
+      Use engineered and rated lifting hardware when an overhead lift requires certification.
+    </section>
+
+    <div class="layout">
+      <section class="panel inputs-panel">
+        <div class="section-heading">
+          <h2>Inputs</h2>
+          <button type="button" class="ghost-button" id="resetButton">Reset</button>
+        </div>
+
+        <fieldset class="segmented" aria-label="Unit system">
+          <legend>Unit system</legend>
+          <label>
+            <input type="radio" name="unitSystem" value="metric" checked>
+            <span>Metric</span>
+          </label>
+          <label>
+            <input type="radio" name="unitSystem" value="inch">
+            <span>Inch-series</span>
+          </label>
+        </fieldset>
+
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Fastener size</span>
+            <select id="fastenerSelect"></select>
+            <span class="help">Choose the nominal thread designation. Library data stays hidden in the app.</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label" id="gradeLabel">Fastener class</span>
+            <select id="gradeSelect"></select>
+            <span class="help">Used for bolt proof load and tensile load.</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Tapped material</span>
+            <select id="materialSelect"></select>
+            <span class="help">Used for the internal thread stripping estimate.</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Thread engagement length <span id="lengthUnit">(mm)</span></span>
+            <input id="engagementInput" type="number" inputmode="decimal" min="0" step="any" />
+            <span class="help">Total nominal engagement. Blind holes may have less effective full thread.</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Engagement efficiency</span>
+            <input id="efficiencyInput" type="number" inputmode="decimal" min="0" max="1" step="0.01" />
+            <span class="help">0–1. Accounts for tap lead, chamfers, drill point, or incomplete threads.</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Safety factor</span>
+            <input id="safetyFactorInput" type="number" inputmode="decimal" min="1" step="0.1" />
+            <span class="help">Divides the governing capacity before final allowable load is shown.</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Additional derating</span>
+            <input id="deratingInput" type="number" inputmode="decimal" min="0" max="1" step="0.01" />
+            <span class="help">0–1. Extra reduction for uncertainty or non-rated lifting use.</span>
+          </label>
+        </div>
+
+        <div id="validationMessages" class="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="section-heading">
+          <h2>Results</h2>
+          <button type="button" class="ghost-button" id="copyButton">Copy summary</button>
+        </div>
+
+        <div class="primary-result">
+          <span>Estimated allowable straight-pull load <small>(kg equivalent)</small></span>
+          <strong id="allowablePrimary">—</strong>
+          <em id="allowableSecondary">—</em>
+        </div>
+
+        <div class="result-grid">
+          <article>
+            <span>Force equivalent</span>
+            <strong id="equivalentMass">—</strong>
+          </article>
+          <article>
+            <span>Governing capacity</span>
+            <strong id="governingCapacity">—</strong>
+          </article>
+          <article>
+            <span>Bolt proof load</span>
+            <strong id="boltProof">—</strong>
+          </article>
+          <article>
+            <span>Thread strip load</span>
+            <strong id="stripYield">—</strong>
+          </article>
+        </div>
+
+        <div class="details-card">
+          <h3>Selected fastener details</h3>
+          <dl id="fastenerDetails"></dl>
+        </div>
+
+        <details class="details-card">
+          <summary>Calculation details and assumptions</summary>
+          <dl id="calculationDetails"></dl>
+          <p class="small-note">
+            Working load = lower of bolt proof load and internal thread strip load ÷ safety factor × additional derating.
+            Thread stripping uses a rough engaged shear-area estimate.
+          </p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
